@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أندلس لمعالجة وحفظ التراث والوثائق التاريخية | Andalous</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F7F3EC;--paper2:#EFE9DC;--leather:#3B1E13;--oxblood:#542316;--gold:#C49A45;--ink:#1A1412}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 1rem/1.7 Tajawal,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',Amiri,serif;line-height:1.05;color:var(--oxblood)}
+[lang=ar]{font-family:Amiri,serif;direction:rtl;unicode-bidi:isolate}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 4vw;transition:.4s}
+nav.hero{color:var(--paper)}nav:not(.hero){background:var(--paper)}
+nav ul{display:flex;gap:2rem;list-style:none}.logo{font:700 1.6rem 'Cormorant Garamond',serif}
+.btn{background:var(--oxblood);color:var(--paper);border:1px solid var(--gold);padding:.6rem 1.2rem;font:500 .95rem Tajawal,sans-serif;cursor:pointer}
+/* S1: hero */
+#hero{height:100vh;position:relative;overflow:hidden;background:var(--paper)}
+#stage{position:absolute;inset:0;background:var(--ink)}
+#vid{width:100%;height:100%;object-fit:cover}
+/* persistent book: fixed, between section backgrounds and section text */
+#book{opacity:0;position:fixed;z-index:4;left:50%;top:50%;width:min(46vw,720px);height:min(34vw,70vh);pointer-events:none;perspective:1200px}
+#tilt{position:absolute;inset:0}
+#tilt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#book{will-change:transform}#tilt:before{content:"";position:absolute;inset:62% 14% -2%;background:radial-gradient(closest-side,#3b1e1355,transparent)}
+section.s{min-height:100vh;position:relative;padding:14vh 6vw}
+.s .text{position:relative;z-index:5;max-width:36vw}
+.s h2{font-size:clamp(2.4rem,4.6vw,4.6rem);margin-bottom:.3rem}
+.s h2+p{font-size:1.7rem;color:var(--oxblood);margin-bottom:1.2rem}
+.right .text{margin-left:auto}
+.s ul.pts{list-style:none;margin-top:1.5rem}.pts li{padding:.7rem 0;border-top:1px solid #c49a4577}
+.w{display:inline-block}
+#intro{text-align:center}#intro .text{max-width:none}
+#intro h2{font-size:clamp(2.2rem,4.6vw,4.6rem)}
+.stamps{position:absolute;inset:auto 6vw 7vh;display:flex;justify-content:space-between;z-index:5}
+.stamp{border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;padding:.5rem 1rem;background:var(--paper)}
+/* faint eight-point-star zellige (restoration drawing) */
+#restore,#archive{background:var(--paper2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23c49a45' stroke-opacity='.25'%3E%3Cpath d='M35 35h50v50H35zM60 25l35 35-35 35-35-35zM0 60h25M95 60h25M60 0v25M60 95v25'/%3E%3C/svg%3E")}
+.scan{margin-top:1.5rem;position:relative;border:1px solid var(--gold);padding:8px;overflow:hidden}
+.scan img{display:block;width:100%}
+.scan i{position:absolute;left:0;right:0;top:0;height:2px;background:#6cc8ff;box-shadow:0 0 18px 5px #6cc8ff99}
+.cards{position:relative;z-index:5;display:flex;flex-direction:column;justify-content:space-between;gap:2rem;margin-top:8vh;min-height:40vh;flex-wrap:wrap;height:44vh}
+.card{width:24vw;background:#fffaf1;border:1px solid #c49a45;padding:1.2rem}
+.card:nth-child(n+3){align-self:flex-end}
+#projects{text-align:center;padding-top:52vh}#projects .text{max-width:none}
+.pol{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;margin-top:2rem;position:relative;z-index:5}
+.pol figure{background:#fffdf8;padding:.7rem .7rem 1rem;box-shadow:0 14px 30px #3b1e1326}
+.pol div{aspect-ratio:4/3;background:var(--pic) center/cover}
+footer{background:radial-gradient(circle at 76% 65%,#7a3a24,var(--leather) 45%,#210f09);color:var(--paper);min-height:100vh;padding:14vh 6vw 4vh}
+footer h2{color:var(--paper);font-size:clamp(2.4rem,5vw,5rem)}
+footer .text{position:relative;z-index:5;max-width:44vw}
+form{display:grid;gap:.8rem;margin:2rem 0}
+input,textarea{background:#ffffff12;border:1px solid #c49a4588;color:var(--paper);padding:.8rem;font:inherit}
+.m{display:none}
+@media(max-width:820px){
+ nav ul,#book{display:none}
+ .m{display:block;width:100%;max-height:40vh;object-fit:contain;margin:1rem 0;filter:drop-shadow(0 18px 16px #3b1e1355)}
+ .s .text,footer .text{max-width:none}.s,#projects{padding:12vh 6vw}
+ .cards{height:auto;margin-top:1rem}.card{width:100%}.pol{grid-template-columns:1fr 1fr}
+ .stamps{position:static;flex-direction:column;gap:1rem}
+}
+html.calm #book{display:none}html.calm .m{display:block;max-height:50vh}
+/* Brown and beige zellij. Every section edge is feathered so the page reads as one surface. */
+#intro:before,#restore:before,#archive:before{content:"";position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 76%,transparent)}
+#intro:before{background:radial-gradient(ellipse 62% 58% at 50% 45%,var(--paper) 50%,#f7f3eccc 72%,#f7f3ec00),url(assets/zellij.svg) center top/130px}
+#restore,#archive{background:none}
+#restore:before,#archive:before{background:url(assets/zellij.svg) center top/130px;opacity:.14}
+footer.s{padding-top:34vh;background:linear-gradient(var(--paper),#f7f3ec00 30vh),radial-gradient(circle at 76% 65%,#7a3a24,var(--leather) 45%,#210f09)}
+footer.s h2+p{color:#d9c7a7}
+/* v9: real content */
+.text[lang=ar]{font-size:1.15rem;direction:rtl}.fr{direction:ltr;text-align:right;font:italic 500 1.5rem 'Cormorant Garamond',serif}
+#intro .text{text-align:center}#intro .fr{text-align:center}
+.stamp{text-align:center;max-width:24vw;line-height:1.5}.stamp b{font:700 2.4rem 'Cormorant Garamond',Amiri,serif;color:var(--oxblood)}
+.steps{list-style:none;counter-reset:s;margin-top:1rem}.steps li{display:grid;grid-template-columns:2.8rem 1fr;gap:0 .8rem;padding:.9rem 0;border-top:1px solid #c49a4577}
+.steps li:before{counter-increment:s;content:counter(s);grid-row:span 3;font:700 2rem 'Cormorant Garamond',serif;color:var(--gold)}
+.steps b{font-size:1.4rem;color:var(--oxblood)}.steps small{direction:ltr;text-align:right;font:italic 1.05rem 'Cormorant Garamond',serif;color:#8a6a3b}
+.card h3{font-size:1.5rem;margin-bottom:.3rem}
+.tl{--p:1;list-style:none;position:relative;margin-top:1.5rem;padding-inline-end:2rem}
+.tl:before{content:"";position:absolute;inset-block:0;inset-inline-end:7px;width:2px;background:var(--gold);transform:scaleY(var(--p));transform-origin:top}
+.tl li{position:relative;padding:1rem 0;font-size:1.3rem;opacity:.4;transition:opacity .4s}
+.tl li:after{content:"";position:absolute;inset-inline-end:-2rem;top:1.5rem;width:16px;height:16px;border:2px solid var(--gold);background:var(--paper);border-radius:50%;transition:.4s}
+.tl li.on{opacity:1}.tl li.on:after{background:var(--gold);box-shadow:0 0 0 5px #c49a4544}html.calm .tl li{opacity:1}
+footer .btn{justify-self:start}select{background:#ffffff12;border:1px solid #c49a4588;color:var(--paper);padding:.8rem;font:inherit}option{color:var(--ink)}
+.s .text{max-width:40vw}
+#stage:after{content:"";position:absolute;inset:0;background:linear-gradient(#1a1412aa,#1a141233 45%,#1a1412cc)}
+.cap{position:absolute;inset:auto 5vw 9vh;z-index:2;text-align:center;color:var(--paper)}
+.cap h1,.cap h2{color:var(--paper);font-size:clamp(2.6rem,8vw,7.5rem)}
+.cap p{font-size:clamp(1.1rem,2.2vw,1.8rem)}
+.ch{display:inline-block;white-space:pre}
+#stage:after{background:linear-gradient(#1a141280,#1a141200 22%,#1a141200 58%,#1a141280 86%,#1a141266 94%,var(--paper))}
+.cap{text-shadow:0 2px 18px #000c}
+.cap{bottom:15vh}
+.cap h1{font-size:clamp(2rem,5vw,4.5rem)}.cap h2.hl{font-size:clamp(1.4rem,3vw,2.6rem);margin:.3rem 0}
+.cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}.btn.ghost{background:transparent;color:var(--paper)}
+/* v11: photographic plates (one per chapter), same museum-label frame everywhere */
+.plate{position:relative;margin:1.4rem 0;border:1px solid var(--gold);padding:8px;background:var(--paper2);overflow:hidden}
+.plate .ph{position:relative;aspect-ratio:3/2;overflow:hidden;background:linear-gradient(135deg,#6e4b35,#3b1e13)}
+.plate .ph:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 55%,#3b1e1355)}
+.plate img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.1) saturate(.94) contrast(1.03)}
+.plate figcaption{font:italic 500 1.05rem 'Cormorant Garamond',serif;color:#8a6a3b;margin-top:.5rem;direction:ltr;text-align:right}
+.scan{margin-top:1.4rem}.scan i{z-index:2}
+.cards{display:grid;grid-template-columns:24vw 1fr 24vw;gap:2rem;height:auto;min-height:0;margin-top:8vh}
+.cards .card{width:auto;align-self:start}.cards .card:nth-child(1){grid-column:1;grid-row:1}.cards .card:nth-child(2){grid-column:1;grid-row:2}.cards .card:nth-child(3){grid-column:3;grid-row:1}
+.cards .plate{grid-column:3;grid-row:2;margin:0;align-self:start}
+@media(max-width:820px){.cards{display:block}.cards .card{margin-bottom:1rem}.cards .plate{margin-top:1rem}}
+/* v13: section 2 = three main services, one at a time (pinned on desktop) */
+.eyebrow{text-align:center;font:700 clamp(1.5rem,2.3vw,2.4rem) Amiri,serif;color:var(--oxblood);position:relative;z-index:5;letter-spacing:.02em}.eyebrow:before,.eyebrow:after{content:"";display:inline-block;width:clamp(2rem,6vw,6rem);height:1px;background:var(--gold);vertical-align:middle;margin:0 1rem}
+.sp{margin-top:2rem}.sp-ph{border:1px solid var(--gold);padding:6px;background:var(--paper2);position:relative;z-index:3}
+.sp-ph img{display:block;width:100%;height:auto}.sp-h{font:700 clamp(2.2rem,8vw,3rem)/1.25 Amiri,serif;color:var(--oxblood);margin-top:1rem}
+.sp .fr{margin:0;font-size:1.3rem}.bign{display:none}.dots{display:none}
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.18em 0;margin:-.18em 0}.wm>span{display:inline-block}
+.stp{list-style:none;counter-reset:n;margin-top:1.2rem}.stp li{counter-increment:n;display:flex;gap:.8rem;padding:.55rem 0;border-top:1px solid #c49a4566;font-size:1.05rem;line-height:1.6;color:#3a2a22}
+.stp li:before{content:counter(n,decimal-leading-zero);font:700 1.25rem 'Cormorant Garamond',serif;color:var(--gold)}
+.badge{display:flex;width:max-content;flex-direction:column;align-items:center;margin-top:1.2rem;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;padding:.5rem 1.5rem;background:var(--paper)}
+.badge b{font:700 2.3rem/1.2 'Cormorant Garamond',Amiri,serif;color:var(--oxblood)}.badge span{font-size:.95rem;color:#5c3a28}
+@media(min-width:821px){
+ #intro{height:100vh;min-height:0;padding:0}
+ .stp{width:min(34vw,34rem);margin-top:1rem}.stp li{font-size:clamp(.9rem,1.2vw,1.12rem);padding:.45rem 0}
+ .eyebrow{position:absolute;top:10vh;inset-inline:0}
+ .sp{position:absolute;inset:0;margin:0}
+ .sp-ph{position:absolute;left:5vw;top:22vh;width:43vw;aspect-ratio:1376/768;padding:8px;overflow:hidden}.sp-ph img{height:100%;object-fit:cover}
+ .sp-tx{position:absolute;right:5vw;top:22vh;width:41vw;direction:rtl;z-index:5}
+ .sp-h{font-size:clamp(2.4rem,4.6vw,4.8rem);margin:0}.sp .fr{text-align:right;font-size:1.5rem;margin-top:.6rem}
+ .sp:nth-child(2) .sp-ph{left:auto;right:5vw}.sp:nth-child(2) .sp-tx{right:auto;left:5vw;width:31vw}.sp:nth-child(2) .sp-h{font-size:clamp(2.2rem,4vw,4.2rem)}.sp:nth-child(2) .stp li{font-size:clamp(.85rem,1.05vw,1rem)} .bign{display:block;position:absolute;left:32vw;width:32vw;top:15vh;text-align:center;font:700 clamp(8rem,15vw,15rem)/1 'Cormorant Garamond',serif;color:transparent;-webkit-text-stroke:2px #6b3f2a;z-index:4;pointer-events:none}
+ .dots{display:flex;gap:.7rem;position:absolute;z-index:5;bottom:5vh;left:50%;transform:translateX(-50%)}.dots i{width:2.2rem;height:3px;background:var(--gold);opacity:.3}
+}
+
+/* v17.3: numeral = corner tab on the photo (same corner as the book), badge = book-leather block inside a hollow gold frame like the photos */
+.badge{position:relative;isolation:isolate;border:0;outline:0;padding:8px;background:var(--gold);clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% calc(100% - 20px),calc(100% - 20px) 100%,20px 100%,0 calc(100% - 20px),0 20px)}
+.badge:before,.badge:after{content:"";position:absolute;z-index:-1}
+.badge:before{inset:1px;background:var(--paper2);clip-path:polygon(19.4px 0,calc(100% - 19.4px) 0,100% 19.4px,100% calc(100% - 19.4px),calc(100% - 19.4px) 100%,19.4px 100%,0 calc(100% - 19.4px),0 19.4px)}
+.badge:after{inset:8px;background:#5f3f3a;clip-path:polygon(15.3px 0,calc(100% - 15.3px) 0,100% 15.3px,100% calc(100% - 15.3px),calc(100% - 15.3px) 100%,15.3px 100%,0 calc(100% - 15.3px),0 15.3px)}
+.badge b{color:#f1dfb2;padding:.55rem 2.6rem 0}.badge span{color:#e6d6b6;padding:0 2.6rem .6rem}
+.sp .fr{margin-top:1.1rem}
+@media(min-width:821px){
+ .sp .fr{margin-top:1.5rem}
+ .bign{top:calc(22vh - .5em);left:auto;right:calc(52% - .35em);width:auto;aspect-ratio:auto;display:block;background:none;box-shadow:none;
+  font-size:clamp(4.5rem,7.4vw,8rem);line-height:1;font-feature-settings:"lnum" 1,"tnum" 1;font-variant-numeric:lining-nums tabular-nums;color:var(--oxblood);-webkit-text-stroke:0;text-shadow:2px 0px 0 var(--paper),-2px 0px 0 var(--paper),0px 2px 0 var(--paper),0px -2px 0 var(--paper),1.5px 1.5px 0 var(--paper),-1.5px 1.5px 0 var(--paper),1.5px -1.5px 0 var(--paper),-1.5px -1.5px 0 var(--paper),0 5px 14px #3b1e1355}
+ .sp:nth-child(2) .bign{right:auto;left:calc(52% - .35em)}
+}
+@media(max-width:820px){.badge{max-width:100%}.badge b{padding:.45rem 2rem 0}.badge span{padding:0 2rem .5rem}}
+
+/* v17.6: phones. Hero fitted to the screen, book travels again, tidy type */
+@media(max-width:820px){
+ html{-webkit-text-size-adjust:100%}img{max-width:100%}
+ nav{padding:.7rem 4vw;gap:.5rem}.logo{font-size:1.3rem}nav .btn{padding:.5rem .85rem;font-size:.85rem;white-space:nowrap}
+ #hero{height:100vh;height:100svh;min-height:34rem}
+ #vid{position:absolute;left:0;top:10vh;top:10svh;width:100%;height:40vh;height:40svh;object-fit:cover;object-position:50% 76%;
+  -webkit-mask-image:linear-gradient(transparent,#000 16%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 82%,transparent)}
+ .cap,.cap{inset:auto 6vw 8vh;bottom:8vh;bottom:8svh}
+ .cap h1{font-size:clamp(2.1rem,11vw,3.2rem);line-height:1.1}
+ .cap h2{font-size:clamp(2rem,9.5vw,3rem);line-height:1.3}
+ .cap h2.hl{font-size:clamp(1.2rem,5.4vw,1.55rem);line-height:1.45;margin:.5rem 0}
+ .cap p{font-size:.98rem;line-height:1.75}
+ .cta{gap:.6rem}.cta .btn{flex:1 1 100%;text-align:center;padding:.75rem 1rem}
+ #book{display:block;width:36vw;height:26vw}
+ .m{display:none}
+ .s,#projects{padding:10vh 6vw}section.s{min-height:0}
+ .s h2{font-size:clamp(1.9rem,8.6vw,2.6rem);line-height:1.3;margin-bottom:.4rem}
+ .s h2+p,.sp .fr{font-size:1.2rem;margin-bottom:.9rem}
+ .text[lang=ar]{font-size:1.08rem;line-height:1.85}
+ .steps li{grid-template-columns:2.2rem 1fr}.steps li:before{font-size:1.6rem}.steps b{font-size:1.2rem}.steps small{font-size:1rem}
+ .eyebrow{font-size:1.25rem;margin-bottom:.4rem}.eyebrow:before,.eyebrow:after{width:1.6rem;margin:0 .5rem}
+ #intro{padding-top:14vh}
+ .sp{position:relative;margin-top:3.8rem}
+ .sp-tx,#intro .sp .fr{text-align:right}
+ .sp-h{line-height:1.35}
+ .bign{display:block;position:absolute;z-index:4;top:-.55em;right:-.12em;font:700 3.6rem/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;color:var(--oxblood);pointer-events:none;
+  text-shadow:2px 0 0 var(--paper),-2px 0 0 var(--paper),0 2px 0 var(--paper),0 -2px 0 var(--paper),1.5px 1.5px 0 var(--paper),-1.5px 1.5px 0 var(--paper),1.5px -1.5px 0 var(--paper),-1.5px -1.5px 0 var(--paper),0 4px 12px #3b1e1355}
+ .sp:nth-child(2) .bign{right:auto;left:-.12em}
+ .stp li{font-size:1rem}
+ .badge{margin-top:1.3rem}
+ .tl li{font-size:1.15rem}
+ footer.s{padding-top:22vh}footer h2{font-size:clamp(1.9rem,8.6vw,2.6rem)}
+ input,select,textarea,.btn{font-size:1rem}.btn{min-height:44px}
+}
+@media(max-width:820px) and (max-height:700px){.cap p{font-size:.9rem;line-height:1.6}.cap h2.hl{font-size:1.15rem}#vid{top:8svh;height:34svh}}
+
+/* v17.8: phones, section 2 only: empty left lane for the descending book */
+@media(max-width:820px){#intro{padding-left:20vw}}
+/* v18: partners band under section 2 (logos slide right to left). Put the logo files in assets/: logo-awqaf.png, logo-bnrm.png */
+.band{position:relative;z-index:6;background:linear-gradient(#2a140c,#3b1e13);border-block:1px solid var(--gold);box-shadow:0 -14px 30px #3b1e1333;overflow:hidden;direction:ltr}
+.band:before{content:"";position:absolute;inset:0;background:url(assets/zellij.svg) center/110px;opacity:.07;pointer-events:none}
+.mq{position:relative;padding:1.1rem 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.track{display:flex;width:max-content;animation:mq 60s linear infinite}
+.grp{display:flex;align-items:center;flex:none}
+.pt{display:flex;align-items:center;gap:1rem;padding:0 1.6rem;direction:rtl;white-space:nowrap}
+.lg{flex:none;width:4.4rem;height:4.4rem;border-radius:50%;background:var(--paper);border:2px solid var(--gold);display:grid;place-items:center;overflow:hidden;padding:.4rem}
+.lg img{max-width:100%;max-height:100%;object-fit:contain}
+.lg.nofile{background:#2a140c;color:var(--gold);font:700 .8rem/1.15 Amiri,serif;text-align:center;padding:.25rem}
+.pt p{font:400 clamp(1.05rem,1.5vw,1.35rem)/1.5 Amiri,serif;color:var(--paper)}.pt p b{color:#e2c274;font-weight:700}
+.sep{flex:none;width:.8rem;height:.8rem;background:var(--gold);transform:rotate(45deg);margin:0 1.2rem;opacity:.85}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+@media(max-width:820px){.lg{width:3.4rem;height:3.4rem}.mq{padding:.8rem 0}.pt p{font-size:1rem}}
+/* v19: real logos on light plates (white background blends into the plate), larger text */
+.lg{width:auto;height:5.6rem;border-radius:10px;padding:.45rem .9rem;background:var(--paper);display:flex;align-items:center;overflow:visible}
+.lg img{height:100%;width:auto;max-width:none;max-height:none}
+.pt{gap:1.3rem}.pt p{font-size:clamp(1.2rem,1.8vw,1.65rem)}.mq{padding:.95rem 0}.sep{margin:0 1.6rem}
+@media(max-width:820px){.lg{width:auto;height:4rem;padding:.35rem .65rem}.pt p{font-size:1.05rem}}
+/* v20: slimmer, transparent band, dark brown text */
+.band{background:none;box-shadow:none;border-block:1px solid #c49a4577}
+.band:before{display:none}
+.mq{padding:.55rem 0}
+.lg{height:3.7rem;padding:0 .3rem;background:none;border:0;border-radius:0}
+.pt{gap:.9rem;padding:0 1.2rem}.pt p{font-size:clamp(1.05rem,1.4vw,1.3rem);color:#3b1e13;text-shadow:0 0 6px #f7f3ec,0 0 14px #f7f3ec}.pt p b{color:#542316}
+.sep{width:.65rem;height:.65rem;margin:0 1.2rem;background:#c49a45}
+@media(max-width:820px){.lg{height:2.9rem}.pt p{font-size:1rem}.mq{padding:.45rem 0}}
+
+/* v21.1: section 01 shows the cleaning video, longer title sized to fit */
+#restore .ph,#archive .ph{aspect-ratio:16/9}
+#restore .plate video,#archive .plate video{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.1) saturate(.94) contrast(1.03)}
+
+/* v21.7: section 01: video in an octagon inside an 8-point zellij star (khatam); star and ring draw themselves with the scroll, phrases sit at the star's left tip */
+#restore,#archive{--B:min(70vh,36vw);--k:1}
+#restore .text,#archive .text{max-width:36vw;margin:0 calc(var(--B) + 6vw) 0 auto}
+#restore .halo,#archive .halo{position:absolute;z-index:2;right:6vw;top:50%;width:var(--B);height:var(--B);margin-top:calc(var(--B)/-2);overflow:visible;pointer-events:none;fill:none;stroke:var(--gold)}
+#restore .halo polygon,#archive .halo polygon{stroke-width:.2;stroke-linejoin:miter;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k))}
+#restore .plate,#archive .plate{position:absolute;z-index:3;right:calc(6vw + var(--B)*.11);top:50%;width:calc(var(--B)*.78);height:calc(var(--B)*.78);margin:calc(var(--B)*-.39) 0 0;aspect-ratio:auto;padding:0;border:0;background:none;overflow:hidden;clip-path:polygon(calc(50% - 20.71%*var(--k)) calc(50% - 50%*var(--k)),calc(50% + 20.71%*var(--k)) calc(50% - 50%*var(--k)),calc(50% + 50%*var(--k)) calc(50% - 20.71%*var(--k)),calc(50% + 50%*var(--k)) calc(50% + 20.71%*var(--k)),calc(50% + 20.71%*var(--k)) calc(50% + 50%*var(--k)),calc(50% - 20.71%*var(--k)) calc(50% + 50%*var(--k)),calc(50% - 50%*var(--k)) calc(50% + 20.71%*var(--k)),calc(50% - 50%*var(--k)) calc(50% - 20.71%*var(--k)))}
+#restore .plate .ph,#archive .plate .ph{position:absolute;inset:0;height:auto;aspect-ratio:auto;border-radius:0}
+#restore .plate video,#archive .plate video{object-position:60% 50%}
+#restore .rise,#archive .rise{position:absolute;z-index:5;right:calc(6vw + var(--B) + .5rem);top:50%;width:20vw;height:8rem;margin-top:-4rem;direction:rtl;display:grid;align-content:center;gap:.5rem}
+#restore .rise p,#archive .rise p{font:700 clamp(1.4rem,2vw,2.1rem)/1.5 Amiri,serif;color:var(--oxblood);margin:0;text-align:right}
+#restore .rise p:before,#archive .rise p:before{content:"";display:inline-block;width:1.6rem;height:1px;background:var(--gold);vertical-align:middle;margin-inline-end:.6rem}
+#restore .rise.live p,#archive .rise.live p{grid-area:1/1;align-self:center}
+@media(max-width:820px){
+ #restore,#archive{--B:92vw;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center}
+ #restore .text,#archive .text{max-width:none;margin:0 0 1rem;justify-self:stretch}
+ #restore .halo,#archive .halo{position:relative;grid-area:2/1;right:auto;top:auto;margin:0}
+ #restore .halo polygon,#archive .halo polygon{stroke-width:.3}
+ #restore .plate,#archive .plate{position:relative;grid-area:2/1;right:auto;top:auto;margin:0}
+ #restore .rise,#archive .rise{position:relative;grid-area:3/1;right:auto;top:auto;width:auto;height:6rem;margin:1rem 0 0;justify-self:stretch}
+ #restore .rise p,#archive .rise p{font-size:1.45rem;text-align:center}#restore .rise p:before,#archive .rise p:before{display:none}
+}
+/* v22: zone 01 plus large (étoile et vidéo élargies), vidéo moins recadrée */
+@media(min-width:821px){
+ #restore,#archive{--B:min(74vh,33vw)}
+ #restore .halo,#archive .halo{width:calc(var(--B)*1.22);right:calc(6vw - var(--B)*.11)}
+ #restore .plate,#archive .plate{width:calc(var(--B)*.952);right:calc(6vw + var(--B)*.024)}
+ #restore .rise,#archive .rise{right:calc(6vw + var(--B)*1.11 + .3rem)}
+}
+/* v24: partie 02 = miroir de la partie 01 : vidéo en octogone dans l'étoile à GAUCHE, texte à droite */
+#digit{--B:min(70vh,36vw);--k:1}
+#digit .text{max-width:35vw;margin:0 auto 0 calc(var(--B) + 6vw)}
+#digit .ph{aspect-ratio:16/9}
+#digit .plate video{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.1) saturate(.94) contrast(1.03)}
+#digit .halo{position:absolute;z-index:2;left:6vw;top:50%;width:var(--B);height:var(--B);margin-top:calc(var(--B)/-2);overflow:visible;pointer-events:none;fill:none;stroke:var(--gold)}
+#digit .halo polygon{stroke-width:.2;stroke-linejoin:miter;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k))}
+#digit .plate{position:absolute;z-index:3;left:calc(6vw + var(--B)*.11);top:50%;width:calc(var(--B)*.78);height:calc(var(--B)*.78);margin:calc(var(--B)*-.39) 0 0;aspect-ratio:auto;padding:0;border:0;background:none;overflow:hidden;clip-path:polygon(calc(50% - 20.71%*var(--k)) calc(50% - 50%*var(--k)),calc(50% + 20.71%*var(--k)) calc(50% - 50%*var(--k)),calc(50% + 50%*var(--k)) calc(50% - 20.71%*var(--k)),calc(50% + 50%*var(--k)) calc(50% + 20.71%*var(--k)),calc(50% + 20.71%*var(--k)) calc(50% + 50%*var(--k)),calc(50% - 20.71%*var(--k)) calc(50% + 50%*var(--k)),calc(50% - 50%*var(--k)) calc(50% + 20.71%*var(--k)),calc(50% - 50%*var(--k)) calc(50% - 20.71%*var(--k)))}
+#digit .plate .ph{position:absolute;inset:0;height:auto;aspect-ratio:auto;border-radius:0}
+#digit .plate video{object-position:50% 50%}
+@media(min-width:821px){
+ #digit{--B:min(74vh,33vw)}
+ #digit .text{position:static;max-width:36vw;margin:0 auto 0 calc(6vw + var(--B)*1.11 + 1.5rem)}
+ #digit .text>h2,#digit .text>p{position:relative;z-index:5}
+ #digit .steps{position:absolute;z-index:5;left:calc(6vw + var(--B)*1.11 + 1.5rem);top:50%;transform:translateY(-50%);width:min(30vw,560px);margin:0;direction:rtl}
+ #digit h2{font-size:clamp(2rem,3.3vw,3.4rem)}
+ #digit .halo{width:calc(var(--B)*1.22);left:calc(6vw - var(--B)*.11)}
+ #digit .plate{width:calc(var(--B)*.952);left:calc(6vw + var(--B)*.024)}
+}
+@media(max-width:820px){
+ #digit{--B:92vw;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:start}
+ #digit .text{max-width:none;margin:0;justify-self:stretch;grid-area:2/1}
+ #digit .halo{position:relative;grid-area:1/1;left:auto;top:auto;margin:0}
+ #digit .steps{position:static;transform:none;width:auto}
+ #digit .halo polygon{stroke-width:.3}
+ #digit .plate{position:relative;grid-area:1/1;left:auto;top:auto;margin:0}
+}
+#digit .steps.live{display:grid}#digit .steps.live li{grid-area:1/1;align-self:start}
+/* v28 téléphone : parties 01 et 02 tiennent dans un écran (titre, vidéo réduite, texte animé, livre) */
+@media(max-width:820px){
+ #restore,#archive,#digit{--B:min(88vw,38vh);min-height:100vh;min-height:100svh;padding:9vh 6vw 19vh;align-content:center;row-gap:.5rem;box-sizing:border-box}
+ #restore .text h2,#archive .text h2,#digit h2{font-size:clamp(1.8rem,8vw,2.4rem);line-height:1.15;margin:0}
+ #restore .text p.fr,#archive .text p.fr,#digit h2+p.fr{font-size:1.15rem;margin:0}
+ #restore .text,#archive .text{margin:0}
+ #digit .text{display:contents}
+ #digit h2{grid-area:1/1;justify-self:stretch}
+ #digit h2+p.fr{grid-area:2/1;justify-self:stretch}
+ #digit .steps{grid-area:4/1;justify-self:stretch;margin:.4rem 0 0}
+ #digit .steps li{padding:.5rem 0}
+ #digit .steps b{font-size:1.15rem}#digit .steps small{font-size:.95rem}#digit .steps li p{font-size:1rem;line-height:1.5;margin:0}
+ #digit .halo{grid-area:3/1}#digit .plate{grid-area:3/1}
+ #digit .halo,#digit .plate,#restore .halo,#archive .halo,#restore .plate,#archive .plate{align-self:center;justify-self:center}
+ #restore .halo,#archive .halo{grid-area:2/1}#restore .plate,#archive .plate{grid-area:2/1}
+ #restore .rise,#archive .rise{height:4.5rem;margin:.3rem 0 0}#restore .rise p,#archive .rise p{font-size:1.25rem}
+}
+@media(max-width:820px) and (max-height:760px){#restore,#archive,#digit{--B:min(82vw,32vh)}}
+
+#restore .rise p small,#archive .rise p small{display:block;font:400 clamp(.95rem,1.15vw,1.2rem)/1.5 'Amiri',serif;color:#3a2a1e}
+@media(max-width:820px){#archive .rise p small{font-size:1rem}}
+@media(min-width:821px){#archive h2{font-size:clamp(2rem,3.5vw,3.6rem);line-height:1.25}#archive .rise{top:58%}}
+/* v32 : l'image du livre change selon la mar7ala active de « مسار الوثيقة » */
+#stg{position:absolute;inset:0}
+#stg .st{position:absolute;inset:0;background:center/contain no-repeat;opacity:0;transition:opacity .9s ease;filter:drop-shadow(0 18px 22px #3b1e1344)}
+#stg .st.on{opacity:1}
+#book.alt #tilt>img{opacity:0!important;transition:opacity .6s ease}
+/* v33 : chaque étape du parcours reste plus longtemps à l'écran */
+@media(min-width:821px){html:not(.calm) #timeline .tl li{min-height:30vh}html:not(.calm) #timeline{padding-bottom:20vh}html:not(.calm) #timeline .tl{margin-top:18vh}}
+.tl li img{display:none}
+@media(max-width:820px){.tl li img{display:block;width:100%;max-height:34vh;object-fit:contain;margin-top:.6rem}#book.alt{visibility:hidden}}
+html.calm .tl li img{display:block;width:100%;max-height:34vh;object-fit:contain}
+/* v34 : texte du parcours plus grand, en équilibre avec les images */
+@media(min-width:821px){#timeline .tl li{font-size:clamp(1.6rem,2.7vw,2.6rem);font-weight:700;line-height:1.5}#timeline .tl li:after{top:2rem}}
+@media(max-width:820px){#timeline .tl li{font-size:1.45rem;font-weight:700}}
+/* v35 : même fond zellige que les sections du dessus */
+#timeline{position:relative}
+#timeline:before{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/zellij.svg) center top/130px;opacity:.14;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 90%,transparent)}
+/* v35 téléphone : texte à droite, image à gauche */
+@media(max-width:820px){#timeline .text{max-width:none;width:100%}#timeline .tl li{display:grid;direction:rtl;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:.8rem;align-items:center;min-height:30vh;font-size:1.25rem;line-height:1.5}
+#timeline .tl li img{margin:0;width:100%;max-height:30vh}#timeline .tl li bdi{white-space:normal!important}#timeline .tl li:after{top:calc(50% - 8px)}}
+/* v36 : barre de navigation traditionnelle */
+nav{padding:.7rem 4vw .8rem}
+nav:not(.hero){background:var(--paper);box-shadow:0 1px 0 var(--gold),0 5px 0 var(--paper),0 6px 0 var(--gold),0 14px 24px #3b1e1322}
+nav.hero{border-bottom:1px solid #c49a4599}
+nav .logo{display:flex;align-items:center;gap:.5rem;direction:ltr}
+nav .logo span{font:700 1.15em Amiri,serif;color:var(--gold)}
+nav ul{direction:rtl;align-items:center;gap:0}
+nav ul li{display:flex;align-items:center;white-space:nowrap}
+nav ul li+li:before{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg);margin:0 1.4rem}
+nav ul a{font:700 1.2rem/1.8 Amiri,serif;border-bottom:2px solid transparent;transition:border-color .3s}
+nav ul a:hover,nav ul a:focus-visible{border-color:var(--gold)}
+nav .btn{position:relative;isolation:isolate;border:0;background:var(--gold);color:#f7f3ec;padding:.55rem 1.7rem;font:700 1.15rem/1.8 Amiri,serif;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+nav .btn:before,nav .btn:after{content:"";position:absolute;z-index:-1}
+nav .btn:before{inset:2px;background:var(--oxblood);clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 13px,100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px),0 13px)}
+nav .btn:after{inset:6px;border-block:1px solid #c49a45aa}
+nav .btn:hover:before{background:var(--leather)}
+nav .btn:focus-visible{outline:2px solid var(--paper);outline-offset:-5px}
+@media(max-width:820px){nav{flex-wrap:wrap;row-gap:.35rem;padding:.5rem 4vw .4rem}
+nav ul{display:flex;order:3;width:100%;justify-content:center;border-top:1px solid #c49a4566;padding-top:.15rem}
+nav ul a{font-size:1rem}nav ul li+li:before{width:5px;height:5px;margin:0 .55rem}
+nav .btn{font-size:.95rem;padding:.3rem 1.1rem;min-height:40px;display:flex;align-items:center}}
+/* v37: section "سرية تامة" (confidentiality), between the document path and the contact */
+#secret{min-height:80vh}@media(min-width:821px){#secret{padding-top:44vh}}#secret .text{position:relative}
+#secret h2{font-size:clamp(3rem,7vw,7rem);line-height:1.1}
+.kick2{display:block;font:500 .95rem 'Cormorant Garamond',serif;letter-spacing:.4em;text-transform:uppercase;color:#8a6a3b;margin-bottom:.6rem;direction:ltr;text-align:right}
+#secret .sub{font-size:clamp(1.2rem,1.7vw,1.6rem);color:#3b1e13;margin-bottom:.4rem}
+.vow{list-style:none;margin-top:1.5rem}.vow li{display:flex;align-items:center;gap:1rem;padding:.8rem 0;border-top:1px solid #c49a4577;font-size:1.15rem;line-height:1.6}
+.vow b{color:var(--oxblood)}
+.ic{position:relative;flex:none;width:2.8rem;height:2.8rem;display:grid;place-items:center;color:var(--oxblood)}
+.ic:before,.ic:after{content:"";position:absolute;inset:.25rem;border:1.5px solid var(--gold)}.ic:after{transform:rotate(45deg)}
+.ic svg{position:relative;width:1.3rem;height:1.3rem}
+.khatem{position:absolute;z-index:-1;width:min(26rem,70vw);top:-5rem;right:-5rem;opacity:.35;pointer-events:none}
+.stamp2{position:absolute;top:-.6rem;left:0;transform:rotate(-8deg);border:2px solid #7a2e1f;outline:1px solid #7a2e1f;outline-offset:3px;padding:.2rem 1rem;color:#7a2e1f;text-align:center;line-height:1.2;opacity:.85}
+.stamp2 b{display:block;font:700 1.6rem Amiri,serif}.stamp2 i{font:700 .7rem 'Cormorant Garamond',serif;letter-spacing:.3em}
+@media(max-width:820px){.kick2{letter-spacing:.2em;font-size:.8rem}#secret{min-height:0}.stamp2{position:static;display:inline-block;margin-top:1.2rem}.khatem{right:-3rem;top:-3rem}}
+/* v38: same zellij background as the document path (feathered top and bottom), and a wider text column on phones */
+#secret:before{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/zellij.svg) center top/130px;opacity:.14;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 90%,transparent)}
+@media(max-width:820px){#secret .text{max-width:none;width:74%;margin-left:auto}#secret .sub{font-size:1.15rem}#secret .fr{font-size:1.1rem}.vow li{font-size:1rem}.ic{width:2.4rem;height:2.4rem}}
+/* v39 : contact en feuille de registre traditionnelle */
+#contact{position:relative}
+#contact:before{content:"";position:absolute;inset:30vh 0 0;pointer-events:none;background:url(assets/zellij.svg) center top/130px;opacity:.07;-webkit-mask-image:linear-gradient(transparent,#000 20%);mask-image:linear-gradient(transparent,#000 20%)}
+#contact .text{direction:rtl;text-align:right}
+#contact h2{font:700 clamp(2rem,3.8vw,3.6rem)/1.45 Amiri,serif}
+#contact h2+p{font:400 1.25rem/1.9 Amiri,serif}
+#contact .reg{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.4rem;margin:1.8rem 0;padding:2rem 2rem 1.8rem;position:relative;isolation:isolate;background:var(--gold);color:var(--ink);clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 26px,100% calc(100% - 26px),calc(100% - 26px) 100%,26px 100%,0 calc(100% - 26px),0 26px)}
+#contact .reg:before,#contact .reg:after{content:"";position:absolute;z-index:-1;pointer-events:none}
+#contact .reg:before{inset:2px;background:var(--paper);clip-path:polygon(25px 0,calc(100% - 25px) 0,100% 25px,100% calc(100% - 25px),calc(100% - 25px) 100%,25px 100%,0 calc(100% - 25px),0 25px)}
+#contact .reg:after{inset:9px;border:1px solid #c49a4588;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+#contact .reg h3{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:.9rem;font:700 1.6rem/1.6 Amiri,serif;color:var(--oxblood)}
+#contact .reg h3:before,#contact .reg h3:after{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+#contact label{display:flex;flex-direction:column;min-width:0;font:700 1.05rem/1.6 Amiri,serif;color:var(--oxblood)}
+#contact .reg input,#contact .reg select{width:100%;min-height:46px;background:var(--paper2);border:0;border-bottom:2px solid var(--gold);border-radius:0;color:var(--ink);padding:.5rem .7rem;font:400 1rem Tajawal,sans-serif;text-align:right}
+#contact .reg input:focus,#contact .reg select:focus{outline:2px solid var(--oxblood);outline-offset:1px}
+#contact .reg .btn{grid-column:1/-1;justify-self:center;min-width:60%;border:0;background:var(--oxblood);font:700 1.25rem/1.8 Amiri,serif;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+#contact .reg .btn:hover{background:var(--leather)}
+#contact .reg .btn:focus-visible{outline:2px solid var(--gold);outline-offset:-5px}
+#contact address{font-style:normal;border-block:1px solid #c49a4566;padding:.7rem 0;margin-bottom:.8rem;color:#d9c7a7}
+#contact .text p a{display:inline-block;border:1px solid var(--gold);padding:.25rem 1rem;margin-inline-end:.4rem}
+#contact small{display:block;margin-top:1rem;color:#d9c7a7}
+@media(max-width:820px){#contact img.m{display:none}#contact .text p:has(a){display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}#contact .text p a{margin:0}#contact small{text-align:center;margin-bottom:22vh}#contact .text{max-width:none;width:100%}#contact .reg{grid-template-columns:1fr;padding:1.6rem 1.3rem}#contact .reg .btn{min-width:100%}}
+/* v40 : ombre douce et chaude sous le livre */
+#tilt>img{filter:drop-shadow(0 22px 20px #1a0a0466)}
+/* v41 téléphone : texte sous la vidéo, boutons dans le style du site */
+@media(max-width:820px){
+#hero #vid{top:6rem;height:42vh;height:42svh}
+#hero .cap{top:calc(6rem + 42vh + .8rem);top:calc(6rem + 42svh + .8rem);bottom:auto}
+.cta{gap:.7rem}
+.cta .btn{position:relative;isolation:isolate;border:0;background:var(--gold);color:#f7f3ec;font:700 1.15rem/1.8 Amiri,serif;min-height:52px;padding:.55rem 1rem;text-shadow:none;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+.cta .btn:before,.cta .btn:after{content:"";position:absolute;z-index:-1}
+.cta .btn:before{inset:2px;background:var(--oxblood);clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 13px,100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px),0 13px)}
+.cta .btn.ghost:before{background:var(--ink)}
+.cta .btn:after{inset:6px 14px;border-block:1px solid #c49a45aa}
+.cta .btn:focus-visible{outline:2px solid var(--paper);outline-offset:-5px}
+}
+@media(max-width:820px) and (max-height:760px){#hero #vid{height:32vh;height:32svh}#hero .cap{top:calc(6rem + 32vh + .5rem);top:calc(6rem + 32svh + .5rem)}.cap p{font-size:.9rem;line-height:1.6}.cta{margin-top:.5rem;gap:.5rem}.cta .btn{min-height:44px;padding:.3rem 1rem}}
+/* v42 : textes du hero cachés tant que l'animation n'a pas démarré (évite la superposition au chargement) */
+#c1,#c2{visibility:hidden}html.calm #c2{visibility:visible}
+/* v43 téléphone : hero à la hauteur de son contenu, moins d'espace avant les services, barre opaque */
+@media(max-width:820px){
+nav.hero{background:var(--ink)}
+#hero{display:grid;grid-template-columns:100%;height:auto;min-height:0;padding:6rem 0 3.5rem;background:linear-gradient(var(--ink) calc(100% - 3rem),var(--paper))}
+#hero #stage{position:relative;inset:auto;grid-area:1/1;height:42vh;height:42svh}
+#hero #vid{position:static;width:100%;height:100%}
+#hero #stage:after{background:linear-gradient(#1a141280,#1a141200 22%,#1a141200 70%,var(--ink))}
+#hero .cap{position:relative;inset:auto;top:auto;bottom:auto;grid-area:2/1;align-self:start;padding:.8rem 6vw 0}
+#intro{padding-top:1rem}#intro .eyebrow{margin-top:0}
+}
+@media(max-width:820px) and (max-height:760px){#hero #stage{height:32vh;height:32svh}}
+/* v44 : « خدماتنا الرئيسية » en vrai titre centré */
+#intro .eyebrow{font-size:clamp(1.6rem,4.2vw,3.6rem);line-height:1.5;white-space:nowrap;text-align:center}
+@media(max-width:820px){#intro .eyebrow{margin-left:-14vw;margin-right:0;font-size:clamp(1.55rem,7vw,2.8rem);margin-bottom:.5rem}
+#intro .eyebrow:before,#intro .eyebrow:after{display:none}
+#intro .eyebrow{display:flex;flex-direction:column;align-items:center}
+#intro .eyebrow:after{display:block;content:"";width:9rem;height:6px;margin:.4rem 0 0;background:none;border-block:1px solid var(--gold)}}
+/* v45 téléphone : moins d'espace entre les parties (avec une petite place en bas pour le livre flottant) */
+@media(max-width:820px){
+#restore,#archive,#digit{min-height:0;padding:2.2rem 6vw 6rem;align-content:start}
+#intro{padding:1rem 6vw 2rem 20vw}
+#restore .text,#archive .text,#digit h2,#digit h2+p.fr,#digit .steps,#timeline .text h2,#timeline .text h2+p{position:relative;z-index:5}
+#timeline,#secret{padding-top:2.2rem;padding-bottom:2.2rem}
+footer.s#contact{padding-top:5rem;min-height:0}
+}
+/* v48 téléphone : le livre reste visible pendant le parcours */
+@media(max-width:820px){#book.alt{visibility:visible}#book.alt #tilt>img{opacity:1!important}#book #stg{display:none}}
+/* v49 : livre à droite du texte pendant le parcours */
+#rbook{display:none}
+@media(min-width:821px){#rbook{display:block;position:fixed;top:0;right:1vw;z-index:4;width:9vw;pointer-events:none;opacity:0;transition:opacity .4s;filter:drop-shadow(0 14px 12px #3b1e1355)}#rbook.show{opacity:1}
+html.calm #rbook{display:none}#timeline.s{padding-right:12vw}}
+@media(max-width:820px){#timeline.s{padding-right:17vw}}
+/* v50 : le livre passe derrière les vidéos en étoile et leur cadre */
+#restore .plate,#archive .plate,#digit .plate{z-index:7}
+#restore .halo,#archive .halo,#digit .halo{z-index:6}
+</style></head><body>
+<nav class="hero"><a class="logo" href="#hero">Andalous <span lang="ar">أندلس</span></a>
+<ul lang="ar"><li><a href="#restore">خدماتنا</a></li><li><a href="#intro">الخبرة</a></li><li><a href="#timeline">مسار الوثيقة</a></li><li><a href="#contact">اتصل بنا</a></li></ul>
+<a class="btn" lang="ar" href="#contact">طلب دراسة أرشيف</a></nav>
+
+<!-- One image travels through every section: assets/book_angled.webp -->
+<img id="rbook" src="assets/book_right.webp" alt="" aria-hidden="true">
+<div id="book" aria-hidden="true"><div id="tilt"><img src="assets/book_angled.webp" alt=""><div id="stg"><i class="st" style="background-image:url(assets/mar7ala_1.webp)"></i><i class="st" style="background-image:url(assets/mar7ala_2.webp)"></i><i class="st" style="background-image:url(assets/mar7ala_3.webp)"></i><i class="st" style="background-image:url(assets/mar7ala_4.webp)"></i><i class="st" style="background-image:url(assets/mar7ala_5.webp)"></i><i class="st" style="background-image:url(assets/mar7ala_6.webp)"></i><i class="st" style="background-image:url(assets/mar7ala_7.webp)"></i></div>
+</div></div>
+
+<main>
+<section id="hero">
+ <div id="stage"><video id="vid" poster="assets/poster.jpg" autoplay loop muted playsinline preload="auto"></video><script>document.getElementById("vid").src=matchMedia("(max-width:820px)").matches?"assets/hero-m.mp4":"assets/hero.mp4"</script></div>
+ <div class="cap" id="c1"><h2 lang="ar">تراث الأمس، تقنية الغد</h2><p>L’héritage préservé pour l’éternité</p></div>
+ <div class="cap" id="c2"><h1 id="brand">ANDALOUS</h1>
+ <h2 class="hl" lang="ar">أندلس لمعالجة وحفظ التراث والوثائق التاريخية</h2>
+ <p lang="ar">أكثر من 5 سنوات من الخبرة في خدمة وزارة الأوقاف والشؤون الإسلامية والمؤسسات التراثية بالمملكة المغربية.</p>
+ <div class="cta" lang="ar"><a class="btn" href="#restore">اكتشف خدماتنا</a><a class="btn ghost" href="#contact">طلب استشارة ودراسة أرشيف</a></div></div>
+</section>
+
+<section class="s" id="intro">
+ <div class="eyebrow" lang="ar">أندلس · خدماتنا الرئيسية</div>
+ <img class="m" src="assets/book_angled.webp" alt="مخطوط مجلد بالجلد">
+ <div class="svc3" lang="ar"><article class="sp"><figure class="sp-ph"><img src="assets/service_reading.webp" alt="قراءة الوثائق والمخطوطات القديمة واستخراج مضامينها في Excel" width="1376" height="768" decoding="async"></figure><span class="bign">01</span><div class="sp-tx"><h2 class="sp-h"><span class="wm"><span>قراءة</span></span> <span class="wm"><span>الوثائق</span></span> <span class="wm"><span>واستخراج</span></span> <span class="wm"><span>المضامين</span></span></h2><p class="fr" lang="fr">Lecture &amp; extraction des données</p><ul class="stp"><li>فك وقراءة الخطوط المغربية والأندلسية العتيقة</li><li>استخراج ملخص المضمون والتواريخ والأطراف ونوع الوثيقة</li><li>ترقيم الوثائق وفهرستها في ملفات منظمة</li></ul><div class="badge"><b>Excel</b><span>رقم الوثيقة ← مضمونها ← صنفها ← تاريخها</span></div></div></article><article class="sp"><figure class="sp-ph"><img src="assets/service_digitization.webp" alt="تصوير الوثائق بدقة عالية وتسليم نسخ JPEG وPDF" width="1376" height="768" decoding="async"></figure><span class="bign">02</span><div class="sp-tx"><h2 class="sp-h"><span class="wm"><span>الرقمنة</span></span> <span class="wm"><span>وتصوير</span></span> <span class="wm"><span>الوثائق</span></span></h2><p class="fr" lang="fr">Numérisation</p><ul class="stp"><li>التصوير والمسح الضوئي بدقة عالية يلائم الوثائق الهشة</li><li>التأطير وتصحيح الإضاءة والتباين</li><li>الفهرسة والتسمية بأسماء ورموز أرشيفية</li><li>التسليم في مجلدات رقمية مبوبة</li></ul><div class="badge"><b>JPEG + PDF</b><span>نسخ رقمية منظمة عالية الدقة</span></div></div></article><article class="sp"><figure class="sp-ph"><img src="assets/service_conservation.webp" alt="تعقيم الوثائق وتغليفها بمواد خاصة مقاومة للرطوبة" width="1376" height="768" decoding="async"></figure><span class="bign">03</span><div class="sp-tx"><h2 class="sp-h"><span class="wm"><span>التعقيم</span></span> <span class="wm"><span>والتغليف</span></span> <span class="wm"><span>بمواد</span></span> <span class="wm"><span>خاصة</span></span></h2><p class="fr" lang="fr">Stérilisation &amp; conditionnement</p><ul class="stp"><li>تعقيم شامل وعميق بمواد بيولوجية خاصة</li><li>تنظيف ميكانيكي يدوي دون المساس بالحبر</li><li>تغليف مقاوم للرطوبة والتلف لقرون قادمة</li></ul><div class="badge"><b>20 يوماً</b><span>مدة التعقيم في غرف متخصصة</span></div></div></article></div>
+ <div class="dots"><i></i><i></i><i></i></div>
+</section>
+
+<section class="band" id="partners" aria-label="شركاؤنا المؤسساتيون">
+ <div class="mq"><div class="track"><div class="grp"><div class="pt"><span class="lg"><img src="assets/logo-awqaf.webp" alt="شعار وزارة الأوقاف والشؤون الإسلامية"></span><p lang="ar">خبرة كبيرة في هذا المجال مع <b>وزارة الأوقاف والشؤون الإسلامية</b></p></div><i class="sep"></i><div class="pt"><span class="lg"><img src="assets/logo-bnrm.webp" alt="شعار المكتبة الوطنية للمملكة المغربية"></span><p lang="ar">عملنا أيضاً مع <b>المكتبة الوطنية للمملكة المغربية</b> بالرباط</p></div><i class="sep"></i><div class="pt"><span class="lg"><img src="assets/logo-awqaf.webp" alt="شعار وزارة الأوقاف والشؤون الإسلامية"></span><p lang="ar">خبرة كبيرة في هذا المجال مع <b>وزارة الأوقاف والشؤون الإسلامية</b></p></div><i class="sep"></i><div class="pt"><span class="lg"><img src="assets/logo-bnrm.webp" alt="شعار المكتبة الوطنية للمملكة المغربية"></span><p lang="ar">عملنا أيضاً مع <b>المكتبة الوطنية للمملكة المغربية</b> بالرباط</p></div><i class="sep"></i><div class="pt"><span class="lg"><img src="assets/logo-awqaf.webp" alt="شعار وزارة الأوقاف والشؤون الإسلامية"></span><p lang="ar">خبرة كبيرة في هذا المجال مع <b>وزارة الأوقاف والشؤون الإسلامية</b></p></div><i class="sep"></i><div class="pt"><span class="lg"><img src="assets/logo-bnrm.webp" alt="شعار المكتبة الوطنية للمملكة المغربية"></span><p lang="ar">عملنا أيضاً مع <b>المكتبة الوطنية للمملكة المغربية</b> بالرباط</p></div><i class="sep"></i></div><div class="grp" aria-hidden="true"><div class="pt"><span class="lg"><img src="assets/logo-awqaf.webp" alt="شعار وزارة الأوقاف والشؤون الإسلامية"></span><p lang="ar">خبرة كبيرة في هذا المجال مع <b>وزارة الأوقاف والشؤون الإسلامية</b></p></div><i class="sep"></i><div class="pt"><span class="lg"><img src="assets/logo-bnrm.webp" alt="شعار المكتبة الوطنية للمملكة المغربية"></span><p lang="ar">عملنا أيضاً مع <b>المكتبة الوطنية للمملكة المغربية</b> بالرباط</p></div><i class="sep"></i><div class="pt"><span class="lg"><img src="assets/logo-awqaf.webp" alt="شعار وزارة الأوقاف والشؤون الإسلامية"></span><p lang="ar">خبرة كبيرة في هذا المجال مع <b>وزارة الأوقاف والشؤون الإسلامية</b></p></div><i class="sep"></i><div class="pt"><span class="lg"><img src="assets/logo-bnrm.webp" alt="شعار المكتبة الوطنية للمملكة المغربية"></span><p lang="ar">عملنا أيضاً مع <b>المكتبة الوطنية للمملكة المغربية</b> بالرباط</p></div><i class="sep"></i><div class="pt"><span class="lg"><img src="assets/logo-awqaf.webp" alt="شعار وزارة الأوقاف والشؤون الإسلامية"></span><p lang="ar">خبرة كبيرة في هذا المجال مع <b>وزارة الأوقاف والشؤون الإسلامية</b></p></div><i class="sep"></i><div class="pt"><span class="lg"><img src="assets/logo-bnrm.webp" alt="شعار المكتبة الوطنية للمملكة المغربية"></span><p lang="ar">عملنا أيضاً مع <b>المكتبة الوطنية للمملكة المغربية</b> بالرباط</p></div><i class="sep"></i></div></div></div>
+</section>
+
+<section class="s right" id="restore"><img class="m" src="assets/book_spine.webp" alt="ظهر الكتاب الجلدي"><div class="text" lang="ar">
+ <h2 class="split">01. تنظيف خاص للوثائق والكتب القديمة</h2><p class="fr" lang="fr">Traitement physique</p></div>
+<svg class="halo" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><polygon pathLength="1" points="98.00,50.00 83.94,35.94 83.94,16.06 64.06,16.06 50.00,2.00 35.94,16.06 16.06,16.06 16.06,35.94 2.00,50.00 16.06,64.06 16.06,83.94 35.94,83.94 50.00,98.00 64.06,83.94 83.94,83.94 83.94,64.06"/><polygon pathLength="1" points="83.94,35.94 64.06,16.06 35.94,16.06 16.06,35.94 16.06,64.06 35.94,83.94 64.06,83.94 83.94,64.06"/></svg>
+<figure class="plate arch"><div class="ph"><video src="assets/conservation.mp4" poster="assets/conservation-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="تنظيف مخطوط عتيق بالفرشاة داخل مختبر ترميم"></video></div></figure>
+<div class="rise" lang="ar"><p>تنظيف دقيق</p><p>استعمال أدوات خاصة</p><p>مع الحفاظ على سلامة الوثائق</p></div>
+</section>
+
+<section class="s" id="digit"><img class="m" src="assets/book_edge.webp" alt="حواف أوراق المخطوط"><svg class="halo" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><polygon pathLength="1" points="98.00,50.00 83.94,35.94 83.94,16.06 64.06,16.06 50.00,2.00 35.94,16.06 16.06,16.06 16.06,35.94 2.00,50.00 16.06,64.06 16.06,83.94 35.94,83.94 50.00,98.00 64.06,83.94 83.94,83.94 83.94,64.06"/><polygon pathLength="1" points="83.94,35.94 64.06,16.06 35.94,16.06 16.06,35.94 16.06,64.06 35.94,83.94 64.06,83.94 83.94,64.06"/></svg><figure class="plate arch"><div class="ph"><video src="assets/digitization.mp4" poster="assets/digitization-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="تصوير وثيقة بالكاميرا ثم معالجتها في برنامج رقمنة الوثائق"></video></div></figure>
+<div class="text" lang="ar">
+ <h2 class="split">02. التصوير والرقمنة فائقة الدقة</h2><p class="fr" lang="fr">Numérisation &amp; traitement numérique</p><ol class="steps"><li><b>التصوير والمسح الضوئي</b><small>Scanning / photographie</small><span>التقاط صور عالية الدقة باستعمال ماسحات ضوئية وكاميرات متخصصة تلائم حالة الوثائق الهشة.</span></li><li><b>المعالجة الرقمية الاحترافية</b><small>Traitement d’images</small><span>التأطير والقص الدقيق (Cadrage)<br>تصحيح الإضاءة والتباين لإبراز الخطوط الباهتة (Éclairage & contraste)</span></li><li><b>الفهرسة والتسمية</b><small>Renommage / indexation</small><span>ترقيم الوثائق وتنظيمها في مجلدات رقمية بأسماء ورموز أرشيفية دقيقة.</span></li><li><b>تسليم البيانات</b><small>Livrables</small><span>تسليم نسخ رقمية منظمة بصيغ JPEG عالية الدقة وملفات PDF مجمعة ومبوبة.</span></li></ol>
+ </div></section>
+
+<section class="s right" id="archive"><img class="m" src="assets/book_front.webp" alt="الغلاف العلوي المذهب"><div class="text" lang="ar">
+ <h2 class="split">03. قراءة المخطوطات وتفريغ المضامين</h2><p class="fr" lang="fr">Paléographie &amp; extraction de données</p></div>
+<svg class="halo" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><polygon pathLength="1" points="98.00,50.00 83.94,35.94 83.94,16.06 64.06,16.06 50.00,2.00 35.94,16.06 16.06,16.06 16.06,35.94 2.00,50.00 16.06,64.06 16.06,83.94 35.94,83.94 50.00,98.00 64.06,83.94 83.94,83.94 83.94,64.06"/><polygon pathLength="1" points="83.94,35.94 64.06,16.06 35.94,16.06 16.06,35.94 16.06,64.06 35.94,83.94 64.06,83.94 83.94,64.06"/></svg>
+<figure class="plate arch"><div class="ph"><video src="assets/reading.mp4" poster="assets/reading-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="قراءة مخطوط قديم وتفريغ محتواه في ملف Excel"></video></div></figure>
+<div class="rise" lang="ar" data-hold="2.6"><p>فك الخطوط القديمة<small>قراءة الخطوط المغربية والأندلسية العتيقة الصعبة</small></p><p>استخراج المضامين<small>ملخص المضمون، التواريخ، الأطراف، ونوع الوثيقة</small></p><p>الفهرسة في Excel<small>رقم الوثيقة ← مضمونها المفصل ← صنفها ← تاريخها</small></p></div>
+</section>
+
+<section class="s right" id="timeline"><img class="m" src="assets/book_low.webp" alt="مخطوط على سطح"><div class="text" lang="ar">
+ <h2 class="split">مسار الوثيقة في أندلس</h2><p class="fr" lang="fr">Le parcours d’un document</p>
+ <ol class="tl"><li>الاستلام والتشخيص</li><li>التعقيم (20 يوماً)</li><li>التنظيف والتغليف</li><li>التصوير والرقمنة</li><li>المعالجة والترميز<br><bdi dir="ltr" style="font-size:.7em;white-space:nowrap">(Cadrage / Renomation)</bdi></li><li>قراءة المضامين (Excel Data)</li><li>الأرشفة والتسليم (PDF / JPEG)</li></ol></div></section>
+
+<section class="s right" id="secret"><div class="text" lang="ar"><svg class="khatem" viewBox="0 0 100 100" fill="none" stroke="#c49a45" stroke-width=".6" aria-hidden="true"><path d="M50 4 61 22 82 18 78 39 96 50 78 61 82 82 61 78 50 96 39 78 18 82 22 61 4 50 22 39 18 18 39 22z"/><path d="M50 16 58 30 74 26 70 42 84 50 70 58 74 74 58 70 50 84 42 70 26 74 30 58 16 50 30 42 26 26 42 30z"/><circle cx="50" cy="50" r="14"/></svg>
+ <span class="kick2" lang="fr">Confidentialité</span>
+ <h2 class="split">سرية تامة</h2>
+ <p class="sub">نعمل على وثائقكم في سرية تامة، ولا نُخرج أي وثيقة.</p>
+ <p class="fr" lang="fr">Travail en toute confidentialité : aucun document ne sort.</p>
+ <ul class="vow"><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></svg></span><span><b>سرية تامة</b> في كل مرحلة من مراحل العمل على الوثائق</span></li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><circle cx="12.5" cy="14" r="4"/><path d="M9.7 16.8l5.6-5.6"/></svg></span><span><b>لا نُخرج أي وثيقة</b></span></li></ul>
+ <div class="stamp2" aria-hidden="true"><b>سري</b><i lang="fr">CONFIDENTIEL</i></div></div></section>
+
+<footer class="s" id="contact"><div class="text" lang="ar">
+ <h2 class="split">تواصل معنا: طلب دراسة أرشيف</h2><p>أندلس لمعالجة وحفظ التراث والوثائق التاريخية، شريك وزارة الأوقاف والشؤون الإسلامية منذ أكثر من 5 سنوات.</p>
+ <!-- mailto needs no server. Replace address, or point action to your form service. -->
+ <form class="reg" action="mailto:contact@example.com" method="post" enctype="text/plain">
+  <h3>استمارة طلب الدراسة</h3>
+  <label class=""><span>الاسم أو المؤسسة</span><input name="الاسم" autocomplete="name" required></label>
+  <label class=""><span>رقم الهاتف</span><input name="الهاتف" type="tel" autocomplete="tel" dir="ltr" required></label>
+  <label class=""><span>نوع الوثائق</span><select name="النوع"><option value="">اختر النوع</option><option>مخطوطات</option><option>وثائق قديمة</option><option>دفاتر</option><option>أرشيف</option></select></label>
+  <label class=""><span>الكمية التقريبية</span><input name="الكمية"></label>
+  <button class="btn">أرسل الطلب</button></form>
+ <address>العنوان: يُستكمل، المغرب<br>الهاتف: +212 …</address>
+ <p><a href="#">LinkedIn</a> &nbsp; <a href="#">Facebook</a> &nbsp; <a href="#">Instagram</a></p><small>© Andalous شركة أندلس</small></div>
+ <img class="m" src="assets/book_right.webp" alt="مخطوط مجلد"></footer>
+</main>
+
+<script>addEventListener('load',()=>{if(!window.gsap||!window.ScrollTrigger)document.body.insertAdjacentHTML('afterbegin','<p style="position:fixed;bottom:0;z-index:99;background:#b00;color:#fff;padding:1rem">Dossier assets introuvable : décompressez tout le zip.</p>')})</script>
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+document.querySelectorAll('.tl li').forEach((li,i)=>li.innerHTML=`<span>${li.innerHTML}</span><img src="assets/mar7ala_${i+1}.webp" alt="" loading="lazy">`);
+const $=s=>document.querySelector(s), img=k=>`#tilt [data-k=${k}]`;
+/* true = no animation for visitors whose system has animations turned off */
+const RESPECT_REDUCED_MOTION=false;
+const calm=RESPECT_REDUCED_MOTION&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.toggle('calm',calm);
+
+/* Smooth inertia: Lenis drives ScrollTrigger on GSAP's ticker */
+const lenis=calm?null:new Lenis({lerp:.1});
+if(lenis){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+ const h=a.getAttribute('href');if(lenis&&h.length>1){e.preventDefault();lenis.scrollTo(h)}}));
+ScrollTrigger.create({trigger:'#intro',start:'top 60px',onEnter:()=>$('nav').classList.remove('hero'),onLeaveBack:()=>$('nav').classList.add('hero')});
+
+/* Letters are split for LATIN only. Splitting Arabic letters breaks the joined script. */
+$('#brand').innerHTML=[...'ANDALOUS'].map(c=>`<span class="ch">${c}</span>`).join('');
+document.querySelectorAll('.split').forEach(el=>el.innerHTML=el.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' '));
+gsap.set('#book',{xPercent:-50,yPercent:-50});
+
+const mm=gsap.matchMedia();
+mm.add('all',()=>{ if(calm)return;
+ const v=$('#vid');
+ gsap.set('#c2',{autoAlpha:0});
+ /* S1: no pin, no scroll. The video autoplays; captions follow a time-based timeline (seconds). */
+ v.play().catch(()=>addEventListener('pointerdown',()=>v.play(),{once:true})); // if autoplay is blocked
+ gsap.timeline()
+  .fromTo('#c1',{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:1},.3)
+  .to('#c1',{autoAlpha:0,y:-60,duration:.8},4)
+  .set('#c2',{autoAlpha:1},5)
+  .from('.ch',{x:()=>gsap.utils.random(-300,300),y:()=>gsap.utils.random(-200,200),rotation:()=>gsap.utils.random(-90,90),opacity:0,duration:1.4,stagger:.08,ease:'power3.out'},5);
+
+ /* Headline words rise when each section arrives */
+ document.querySelectorAll('.s').forEach(s=>gsap.from(s.querySelectorAll('.w'),{y:60,opacity:0,rotation:6,stagger:.08,duration:.9,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 65%'}}));
+ gsap.from('.card',{x:i=>i<2?200:-200,opacity:0,stagger:.1,scrollTrigger:{trigger:'.cards',start:'top 90%',end:'top 45%',scrub:1}});
+
+ if(!matchMedia('(min-width:821px)').matches) // phones: plain scroll reveals
+  gsap.utils.toArray('.sp').forEach(c=>gsap.from(c,{y:40,opacity:0,duration:.7,scrollTrigger:{trigger:c,start:'top 88%'}}));
+ /* Plates: a wipe-reveal while scrolling in, with a slow inner zoom */
+ document.querySelectorAll('.plate').forEach(pl=>{const ph=pl.querySelector('.ph');if(pl.classList.contains('arch'))gsap.fromTo(pl.closest('section'),{'--k':0},{'--k':1,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:pl,start:'top 75%',once:true}});else gsap.from(ph,{clipPath:'inset(0 0 100% 0)',ease:'none',scrollTrigger:{trigger:pl,start:'top 90%',end:'top 55%',scrub:true}});if(!pl.matches('.arch'))gsap.fromTo(pl.querySelector('img,video')||ph,{scale:1.14},{scale:1,ease:'none',scrollTrigger:{trigger:pl,start:'top 90%',end:'bottom 30%',scrub:true}})});
+ /* Timeline: the gold line draws with scroll, each step lights up when it passes 62% of the viewport */
+ gsap.fromTo('.tl',{'--p':0},{'--p':1,ease:'none',scrollTrigger:{trigger:'.tl',start:'top 62%',end:'bottom 62%',scrub:true}});
+ document.querySelectorAll('.tl li').forEach(li=>ScrollTrigger.create({trigger:li,start:'top 62%',toggleClass:{targets:li,className:'on'}}));
+ /* image par étape (1 à 7) */
+ {const sts=[...document.querySelectorAll('#stg .st')],bk=$('#book');
+  const setStage=n=>{sts.forEach((e,j)=>e.classList.toggle('on',j===n));bk.classList.toggle('alt',n>=0&&n<sts.length)};
+  const lis=[...document.querySelectorAll('.tl li')];
+  lis.forEach((li,i)=>ScrollTrigger.create({trigger:li,start:'top 62%',onEnter:()=>setStage(i),onLeaveBack:()=>setStage(i-1)}));
+  ScrollTrigger.create({trigger:'#timeline',start:'top bottom',end:'bottom 38%',onLeave:()=>setStage(-1),onEnterBack:()=>{let n=-1;lis.forEach((li,i)=>{if(li.getBoundingClientRect().top<innerHeight*.62)n=i});setStage(n)},onLeaveBack:()=>setStage(-1)});}
+});
+
+/* ===== SECTION 2: pinned scene, 450% of a viewport. Three services, 3.2 timeline units each:
+   photo wipes in -> Arabic title rises word by word -> French line -> everything lifts away for the next service. The book turns with each one. ===== */
+mm.add('(min-width:821px)',()=>{ if(calm)return;
+ const sp=gsap.utils.toArray('.sp'), dots=gsap.utils.toArray('.dots i'), U=3.8;
+ const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#intro',start:'top top',end:'+=500%',pin:true,scrub:.6,anticipatePin:1,refreshPriority:10,invalidateOnRefresh:true,
+   snap:{snapTo:'labelsDirectional',duration:{min:.35,max:.9},delay:.06,ease:'power2.inOut'}}});   // labels: start, s0, s1, s2, end
+ tl.addLabel('start',0);
+ sp.forEach((el,i)=>{const t=i*U, q=x=>el.querySelectorAll(x);
+  tl.fromTo(q('.sp-ph'),{clipPath:i%2?'inset(0 0 0 100%)':'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1,ease:'power2.inOut'},t)
+    .fromTo(q('.sp-ph img'),{scale:1.18},{scale:1,duration:2},t)
+    .fromTo(q('.bign'),{opacity:0,x:40},{opacity:1,x:0,duration:.9,ease:'power2.out'},t+.2)
+    .fromTo(q('.wm>span'),{yPercent:112},{yPercent:0,stagger:.12,duration:.9,ease:'power3.out'},t+.35)   // Arabic: by word, never by letter
+    .fromTo(q('.fr'),{opacity:0,y:14},{opacity:1,y:0,duration:.6,ease:'power2.out'},t+1)
+    .fromTo(q('.stp li'),{opacity:0,x:30},{opacity:1,x:0,stagger:.2,duration:.5,ease:'power2.out'},t+1.2)   // key steps, one line at a time
+    .fromTo(q('.badge'),{opacity:0,scale:.85},{opacity:1,scale:1,duration:.6,ease:'back.out(1.6)'},t+1.9)
+    .to(dots[i],{opacity:1,duration:.3},t);
+  tl.addLabel('s'+i,t+2.6);   // everything of this service is on screen: the scroll snaps here
+  if(i<2) tl.to(el,{opacity:0,y:-40,x:i%2?60:-60,duration:.6,ease:'power2.in'},t+3.1).to(dots[i],{opacity:.3,duration:.3},t+3.1);
+ });
+ // the book turns with each service and finishes at 0, where the next travel step starts
+ // The book stays glued to the photo's bottom corner: service 1 -> photo left, book on its right edge; service 2 -> photo right, book on its left edge; service 3 -> back to the left.
+ // It ends at x:0 / rotation:-3, exactly where the next travel step starts.
+ tl.fromTo('#book',{x:0,rotation:-3},{x:()=>innerWidth*.015,rotation:4,duration:1.2,ease:'power2.inOut',immediateRender:false},U-.7)
+   .fromTo('#book',{x:()=>innerWidth*.015,rotation:4},{x:0,rotation:-3,duration:1.2,ease:'power2.inOut',immediateRender:false},2*U-.7);
+ tl.to('#tilt',{rotationY:-16,duration:U},0).to('#tilt',{rotationY:16,duration:U},U).to('#tilt',{rotationY:-10,duration:U-1.2},2*U).to('#tilt',{rotationY:0,duration:1.2},3*U-1.2);
+ tl.addLabel('end');
+});
+
+/* Travelling book (desktop). One image, no swapping.
+   Each row: section, x (vw), y (vh), scale, tilt (deg), 3D turn (deg). */
+mm.add('(min-width:821px)',()=>{ if(calm)return;
+ const path=[['#intro',0,24,.5,-3,0],['#restore',-23,4,.6,-9,18],['#digit',29,33,.46,6,-18],
+  ['#archive',-23,4,.6,-9,18],['#timeline',-25,2,.92,0,0],['#secret',-23,4,.6,-9,18],['#contact',26,14,.85,4,-14]];
+ gsap.set('#book',{opacity:0});
+ let prev={x:0,y:60,s:.4,r:-15,ry:30,o:0};
+ path.forEach(([sec,x,y,s,r,ry,o=1])=>{
+  const a=prev;
+  gsap.timeline({defaults:{ease:'sine.inOut',duration:1,immediateRender:false},
+    scrollTrigger:{trigger:sec,start:'top bottom',end:'top top',scrub:true,snap:sec==='#intro'?{snapTo:[0,1],duration:{min:.3,max:.8},delay:.05,ease:'power2.inOut'}:false,invalidateOnRefresh:true}})
+   .fromTo('#book',{x:()=>typeof a.x==='function'?a.x():a.x*innerWidth/100,y:()=>a.y*innerHeight/100,scale:a.s,rotation:a.r,opacity:a.o??1},
+     {x:()=>typeof x==='function'?x():x*innerWidth/100,y:()=>y*innerHeight/100,scale:s,rotation:r,opacity:o,force3D:true},0)
+   .fromTo('#tilt',{rotationY:a.ry},{rotationY:ry},0);
+  prev={x,y,s,r,ry,o};
+ });
+});
+
+/* v17.6 phones: the book travels, smaller, in the lower corners (sections after section 2).
+   v17.8: in section 2 it descends in a straight line down the empty left lane instead.
+   Each row runs from the element's top at the viewport bottom to its bottom at the viewport bottom, so rows follow each other and never overlap. */
+ScrollTrigger.config({ignoreMobileResize:true});
+mm.add('(max-width:820px)',()=>{ if(calm)return;
+ const els=['#restore','#digit','#archive','#timeline','#secret','#contact'].map(x=>$(x));
+ const K=innerHeight<760?.55:.75;
+ const P=[[-26,36,K,5,-14],[26,36,K,-5,16],[-26,36,K,5,-14],[30,34,.85,-4,12],[-26,36,K,5,-14],[0,32,.9,0,0]];
+ gsap.set('#book',{opacity:1});
+ gsap.set('#tilt img',{opacity:0});
+ /* section 2: straight descent along the left lane (x never changes), ends exactly where the next row starts */
+ gsap.timeline({defaults:{ease:'none',duration:1},scrollTrigger:{trigger:'#intro',start:'top 40%',end:'bottom bottom',scrub:true,invalidateOnRefresh:true}})
+  .fromTo('#book',{x:()=>-.405*innerWidth,y:()=>-.3*innerHeight,scale:.5,rotation:-4},{x:()=>-.405*innerWidth,y:()=>.3*innerHeight,scale:.5,rotation:-4,force3D:true},0)
+  .fromTo('#tilt',{rotationY:25},{rotationY:-25},0)
+  .fromTo('#tilt img',{opacity:0},{opacity:1,duration:.06},0);
+ let prev={x:-40.5,y:30,s:.5,r:-4,ry:-25};
+ els.forEach((el,i)=>{const [x,y,s,r,ry]=P[i],a=prev;
+ if(el.id==='timeline'){ /* v49: moves to the right, shrinks, then goes straight down beside the text */
+  const L=43, S=.4;
+  gsap.timeline({defaults:{immediateRender:false,force3D:true},scrollTrigger:{trigger:el,start:'top bottom',end:'bottom bottom',scrub:true,invalidateOnRefresh:true}})
+   .fromTo('#book',{x:()=>a.x*innerWidth/100,y:()=>a.y*innerHeight/100,scale:a.s,rotation:a.r},{x:()=>L*innerWidth/100,y:()=>-.2*innerHeight,scale:S,rotation:-4,ease:'sine.inOut',duration:.25},0)
+   .fromTo('#book',{y:()=>-.2*innerHeight},{y:()=>.36*innerHeight,ease:'none',duration:.75},.25)
+   .fromTo('#tilt',{rotationY:a.ry},{rotationY:16,duration:1,ease:'none'},0);
+  prev={x:L,y:36,s:S,r:-4,ry:16};return;}
+  gsap.timeline({defaults:{ease:'sine.inOut',duration:1,immediateRender:false},scrollTrigger:{trigger:el,start:'top bottom',end:'bottom bottom',scrub:true,invalidateOnRefresh:true}})
+   .fromTo('#book',{x:()=>a.x*innerWidth/100,y:()=>a.y*innerHeight/100,scale:a.s,rotation:a.r},{x:()=>x*innerWidth/100,y:()=>y*innerHeight/100,scale:s,rotation:r,force3D:true},0)
+   .fromTo('#tilt',{rotationY:a.ry},{rotationY:ry},0);
+  prev={x,y,s,r,ry};});
+});
+/* v49 PC: a second, small book goes down the right side of the journey (the big one shows the stage images) */
+if(!calm)gsap.matchMedia().add('(min-width:821px)',()=>{
+ const b=$('#rbook');
+ gsap.fromTo(b,{y:()=>innerHeight*.16,rotation:-7},{y:()=>innerHeight*.78,rotation:7,ease:'none',
+  scrollTrigger:{trigger:'#timeline',start:'top 55%',end:'bottom 75%',scrub:true,invalidateOnRefresh:true,onToggle:t=>b.classList.toggle('show',t.isActive)}});
+});
+/* v21.1: the cleaning video plays only while on screen (and stays still on the poster for reduced-motion) */
+document.querySelectorAll('.plate video').forEach(v=>{
+ if(typeof calm!=='undefined'&&calm){v.removeAttribute('autoplay');v.pause();return}
+ if(!('IntersectionObserver' in window))return;
+ new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause()),{threshold:.2}).observe(v)});
+/* v25: les 4 étapes de la partie 02 apparaissent une par une (comme les phrases de la partie 01), sur place, en boucle tant qu'elles sont à l'écran */
+mm.add('all',()=>{ if(calm)return;
+ const ol=$('#digit .steps'); if(!ol)return;
+ ol.classList.add('live');
+ const li=ol.querySelectorAll('li');
+ gsap.set(li,{autoAlpha:0,x:-70});
+ const tl=gsap.timeline({repeat:-1,paused:true});
+ li.forEach(q=>tl.to(q,{autoAlpha:1,x:0,duration:1,ease:'power3.out'}).to(q,{autoAlpha:0,x:50,duration:.7,ease:'power2.in'},'+=2.8'));
+ ScrollTrigger.create({trigger:ol,start:'top 85%',end:'bottom 10%',onToggle:st=>st.isActive?tl.play():tl.pause()});
+ return()=>{ol.classList.remove('live');gsap.set(li,{clearProps:'all'})};
+});
+/* v21.2: phrases rise beside the arch, hold, leave upwards, next one rises (plays only while on screen) */
+mm.add('all',()=>{ if(calm)return;
+ const boxes=[...document.querySelectorAll('.rise')];
+ boxes.forEach(box=>{
+  box.classList.add('live');
+  const ps=box.querySelectorAll('p'),hold=+(box.dataset.hold||1.7);
+  gsap.set(ps,{autoAlpha:0,y:46});
+  const tl=gsap.timeline({repeat:-1,paused:true});
+  ps.forEach(q=>tl.to(q,{autoAlpha:1,y:0,duration:.9,ease:'power3.out'}).to(q,{autoAlpha:0,y:-46,duration:.7,ease:'power2.in'},'+='+hold));
+  ScrollTrigger.create({trigger:box,start:'top 85%',end:'bottom 10%',onToggle:st=>st.isActive?tl.play():tl.pause()});
+ });
+ return()=>boxes.forEach(b=>b.classList.remove('live'));
+});
+addEventListener('load',()=>ScrollTrigger.refresh());
+/* the CONFIDENTIEL stamp lands on the page when the section comes into view */
+mm.add('all',()=>{ if(calm)return;
+ gsap.from('.stamp2',{scale:2,rotation:-24,autoAlpha:0,duration:.6,ease:'back.out(2.2)',scrollTrigger:{trigger:'#secret',start:'top 55%'}});
+ gsap.from('.vow li',{x:60,autoAlpha:0,stagger:.2,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'.vow',start:'top 85%'}});
+});
+</script></body></html>
